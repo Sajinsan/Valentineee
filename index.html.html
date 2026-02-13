@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For the one who bleeds poetry 🌺</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blood-red: #8B0000;
+            --deep-red: #4A0000;
+            --lily-red: #DC143C;
+            --soft-red: #CD5C5C;
+            --gold: #FFD700;
+            --cream: #FFF8DC;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at center, var(--deep-red) 0%, #000000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Cormorant Garamond', serif;
+            overflow: hidden;
+            position: relative;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><text y="15" font-size="18">🌺</text></svg>'), auto;
+        }
+
+        /* Disco background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(220, 20, 60, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(139, 0, 0, 0.1) 0%, transparent 50%);
+            animation: disco 10s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        @keyframes disco {
+            0%, 100% { opacity: 0.5; transform: rotate(0deg); }
+            50% { opacity: 1; transform: rotate(180deg); }
+        }
+
+        /* Blood drops falling animation */
+        .blood-drops {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .drop {
+            position: absolute;
+            width: 3px;
+            height: 20px;
+            background: linear-gradient(to bottom, transparent, var(--lily-red));
+            animation: fall linear infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+
+        /* Floating lilies and potatoes */
+        .lilies-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .lily {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: floatLily 15s ease-in-out infinite;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px var(--lily-red));
+        }
+
+        @keyframes floatLily {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(50vh) rotate(180deg) scale(1);
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg) scale(0.5);
+            }
+        }
+
+        /* Crazy dancing potato */
+        .dancing-potato {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 3rem;
+            animation: danceParty 2s ease-in-out infinite;
+            z-index: 1000;
+            cursor: pointer;
+            filter: drop-shadow(0 0 20px var(--gold));
+        }
+
+        @keyframes danceParty {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-15deg) scale(1.2); }
+            50% { transform: rotate(15deg) scale(0.9); }
+            75% { transform: rotate(-10deg) scale(1.1); }
+        }
+
+        /* Landing Page */
+        .landing-page {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        .title-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--cream);
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px var(--lily-red);
+            font-style: italic;
+            animation: glitchPulse 3s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+
+        @keyframes glitchPulse {
+            0%, 100% {
+                opacity: 0.8;
+                text-shadow: 0 0 20px var(--lily-red);
+            }
+            50% {
+                opacity: 1;
+                text-shadow: 0 0 40px var(--lily-red), 0 0 60px var(--blood-red);
+            }
+            25% {
+                transform: translateX(2px);
+            }
+            75% {
+                transform: translateX(-2px);
+            }
+        }
+
+        /* Funny warning message */
+        .warning-message {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 215, 0, 0.2);
+            border: 2px dashed var(--gold);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: var(--gold);
+            animation: bounce 2s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .lily-button {
+            position: relative;
+            padding: 25px 50px;
+            font-size: 1.5rem;
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--blood-red) 0%, var(--lily-red) 100%);
+            color: var(--cream);
+            border: 2px solid var(--gold);
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 
+                0 0 30px var(--lily-red),
+                inset 0 0 20px rgba(220, 20, 60, 0.3);
+            transition: all 0.4s ease;
+            font-weight: 600;
+            letter-spacing: 2px;
+            overflow: hidden;
+            animation: wiggle 3s ease-in-out infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(2deg); }
+            75% { transform: rotate(-2deg); }
+        }
+
+        .lily-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 215, 0, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .lily-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .lily-button:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 
+                0 0 50px var(--lily-red),
+                0 0 80px var(--blood-red),
+                inset 0 0 30px rgba(220, 20, 60, 0.5);
+            border-color: var(--lily-red);
+            animation: none;
+        }
+
+        .lily-button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Confetti effect */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            animation: confettiFall 3s linear infinite;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Burst Effect */
+        .lily-burst {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 100;
+            width: 0;
+            height: 0;
+        }
+
+        .burst-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            font-size: 3rem;
+            animation: crazyBurst 1.5s ease-out forwards;
+            filter: drop-shadow(0 0 15px var(--lily-red));
+        }
+
+        @keyframes crazyBurst {
+            0% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translate(calc(var(--tx) * 0.5), calc(var(--ty) * 0.5)) scale(1.5) rotate(360deg);
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0.2) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Giant Lily with bounce */
+        .giant-lily {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 12rem;
+            z-index: 101;
+            opacity: 0;
+            pointer-events: none;
+            filter: drop-shadow(0 0 50px var(--lily-red)) drop-shadow(0 0 100px var(--blood-red));
+        }
+
+        .giant-lily.show {
+            animation: epicBloom 2s ease-out forwards;
+        }
+
+        @keyframes epicBloom {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            40% {
+                transform: translate(-50%, -50%) scale(1.5) rotate(0deg);
+                opacity: 1;
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(0.8) rotate(20deg);
+            }
+            80% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(-10deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        /* Unlock Message with typing effect */
+        .unlock-message {
+            position: fixed;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.3rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--cream);
+            text-align: center;
+            z-index: 102;
+            opacity: 0;
+            pointer-events: none;
+            text-shadow: 
+                0 0 20px var(--lily-red),
+                0 0 40px var(--blood-red);
+            padding: 30px;
+            font-style: italic;
+            letter-spacing: 2px;
+        }
+
+        .unlock-message.show {
+            animation: typeIn 1s steps(40) forwards, glow 2s ease-in-out infinite 1s;
+        }
+
+        @keyframes typeIn {
+            0% {
+                opacity: 0;
+                width: 0;
+            }
+            100% {
+                opacity: 1;
+                width: 100%;
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px var(--lily-red);
+            }
+            50% {
+                text-shadow: 0 0 40px var(--lily-red), 0 0 60px var(--blood-red), 0 0 80px var(--gold);
+            }
+        }
+
+        /* Poem Container with 3D effect */
+        .poem-container {
+            max-width: 850px;
+            width: 90%;
+            background: linear-gradient(135deg, 
+                rgba(139, 0, 0, 0.95) 0%, 
+                rgba(74, 0, 0, 0.98) 100%);
+            padding: 60px;
+            padding-right: 50px;
+            border-radius: 30px;
+            border: 3px solid var(--gold);
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.8),
+                inset 0 0 50px rgba(220, 20, 60, 0.2),
+                0 0 100px var(--lily-red);
+            z-index: 10;
+            position: relative;
+            display: none;
+            max-height: 85vh;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .poem-container::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .poem-container::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+
+        .poem-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--lily-red) 0%, var(--blood-red) 100%);
+            border-radius: 10px;
+            border: 2px solid rgba(0, 0, 0, 0.5);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { background: linear-gradient(180deg, var(--lily-red) 0%, var(--blood-red) 100%); }
+            50% { background: linear-gradient(180deg, var(--gold) 0%, var(--lily-red) 100%); }
+        }
+
+        .poem-container::-webkit-scrollbar-thumb:hover {
+            background: var(--lily-red);
+        }
+
+        /* Floating emoji decorations */
+        .poem-container::before {
+            content: '🌺';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            filter: drop-shadow(0 0 20px var(--lily-red));
+            animation: floatEmoji 3s ease-in-out infinite;
+        }
+
+        @keyframes floatEmoji {
+            0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+            50% { transform: translateX(-50%) translateY(-10px) rotate(20deg); }
+        }
+
+        .poem-container::after {
+            content: '🥔';
+            position: absolute;
+            bottom: -30px;
+            right: 20px;
+            font-size: 3rem;
+            filter: drop-shadow(0 0 20px var(--gold));
+            animation: spinPotato 4s linear infinite;
+        }
+
+        @keyframes spinPotato {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .poem-container.active {
+            display: block;
+            animation: container3DAppear 1.5s ease-out;
+        }
+
+        @keyframes container3DAppear {
+            0% {
+                opacity: 0;
+                transform: perspective(1000px) rotateY(-90deg) scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1000px) rotateY(0deg) scale(1);
+            }
+        }
+
+        .poem-content {
+            min-height: 400px;
+        }
+
+        .poem-line {
+            font-size: 1.6rem;
+            line-height: 1.9;
+            color: var(--cream);
+            margin-bottom: 18px;
+            opacity: 0;
+            animation: lineAppear 1s ease-out forwards;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            font-weight: 300;
+        }
+
+        .poem-line.title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 35px;
+            text-align: center;
+            font-style: italic;
+            text-shadow: 0 0 30px var(--lily-red);
+            animation: titleShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes titleShimmer {
+            0%, 100% {
+                text-shadow: 0 0 30px var(--lily-red);
+            }
+            50% {
+                text-shadow: 0 0 50px var(--gold), 0 0 70px var(--lily-red);
+            }
+        }
+
+        .poem-line.signature {
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 30px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        @keyframes lineAppear {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px);
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+                filter: blur(0);
+            }
+        }
+
+        /* Next Button with party mode */
+        .next-button {
+            display: block;
+            margin: 40px auto 0;
+            padding: 18px 50px;
+            font-size: 1.4rem;
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, var(--lily-red) 0%, var(--blood-red) 100%);
+            color: var(--cream);
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(220, 20, 60, 0.5);
+            transition: all 0.4s ease;
+            font-weight: 600;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .next-button::after {
+            content: '→';
+            position: absolute;
+            right: 25px;
+            transition: transform 0.3s ease;
+            animation: arrowDance 1s ease-in-out infinite;
+        }
+
+        @keyframes arrowDance {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        .next-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(220, 20, 60, 0.7);
+            border-color: var(--lily-red);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--lily-red) 100%);
+        }
+
+        .next-button:hover::after {
+            animation: arrowShake 0.3s ease-in-out infinite;
+        }
+
+        @keyframes arrowShake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(10px) rotate(10deg); }
+            75% { transform: translateX(10px) rotate(-10deg); }
+        }
+
+        /* Final Message */
+        .final-message {
+            text-align: center;
+            margin-top: 40px;
+            display: none;
+            padding: 40px;
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.1) 0%, 
+                rgba(220, 20, 60, 0.2) 100%);
+            border-radius: 20px;
+            border: 2px solid var(--gold);
+        }
+
+        .final-message.show {
+            display: block;
+            animation: finalExplosion 1.5s ease-out;
+        }
+
+        @keyframes finalExplosion {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) rotate(-180deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .final-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-weight: 700;
+            animation: crazyHeartbeat 2s ease-in-out infinite;
+            text-shadow: 0 0 30px var(--lily-red);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        @keyframes crazyHeartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            10% {
+                transform: scale(1.15);
+            }
+            20% {
+                transform: scale(1);
+            }
+            30% {
+                transform: scale(1.15);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        .final-lily {
+            font-size: 4rem;
+            margin: 20px 0;
+            display: inline-block;
+            animation: crazySpin 3s linear infinite;
+            filter: drop-shadow(0 0 20px var(--lily-red));
+        }
+
+        @keyframes crazySpin {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.2); }
+            50% { transform: rotate(180deg) scale(0.8); }
+            75% { transform: rotate(270deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .title-text {
+                font-size: 1.8rem;
+            }
+            
+            .lily-button {
+                font-size: 1.2rem;
+                padding: 20px 40px;
+            }
+            
+            .giant-lily {
+                font-size: 7rem;
+            }
+            
+            .unlock-message {
+                font-size: 1.6rem;
+                padding: 20px;
+            }
+
+            .poem-container {
+                padding: 40px 25px;
+            }
+            
+            .poem-line {
+                font-size: 1.3rem;
+            }
+            
+            .poem-line.title {
+                font-size: 1.9rem;
+            }
+            
+            .final-text {
+                font-size: 1.7rem;
+            }
+
+            .dancing-potato {
+                font-size: 2rem;
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Blood drops -->
+    <div class="blood-drops" id="bloodDrops"></div>
+    
+    <!-- Floating lilies -->
+    <div class="lilies-container" id="liliesContainer"></div>
+    
+    <!-- Confetti -->
+    <div class="confetti-container" id="confettiContainer"></div>
+    
+    <!-- Dancing potato -->
+    <div class="dancing-potato" id="dancingPotato" title="Click me for a surprise! 🥔">🥔</div>
+    
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <div class="title-text">She who carries poetry in her veins...</div>
+        <button class="lily-button" id="lilyButton">
+            <span id="buttonText">I agree I'm your sweet potato 🥔</span>
+        </button>
+    </div>
+
+    <div class="lily-burst" id="lilyBurst"></div>
+    <div class="giant-lily" id="giantLily">🌺</div>
+    <div class="unlock-message" id="unlockMessage">
+        The garden of secrets has opened...<br>
+        <small style="font-size: 0.7em;">Where lilies bloom in darkness</small>
+    </div>
+
+    <!-- Poem Container -->
+    <div class="poem-container" id="poemContainer">
+        <div class="poem-content" id="poemContent"></div>
+        
+        <button class="next-button" id="nextButton">Continue the journey</button>
+    </div>
+
+    <audio id="backgroundMusic" loop>
+        <source src="remo-flute-bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const lilyButton = document.getElementById('lilyButton');
+            const buttonText = document.getElementById('buttonText');
+            const landingPage = document.getElementById('landingPage');
+            const lilyBurst = document.getElementById('lilyBurst');
+            const giantLily = document.getElementById('giantLily');
+            const unlockMessage = document.getElementById('unlockMessage');
+            const backgroundMusic = document.getElementById('backgroundMusic');
+            const bloodDrops = document.getElementById('bloodDrops');
+            const liliesContainer = document.getElementById('liliesContainer');
+            const confettiContainer = document.getElementById('confettiContainer');
+            const dancingPotato = document.getElementById('dancingPotato');
+            const poemContainer = document.getElementById('poemContainer');
+            const poemContent = document.getElementById('poemContent');
+            const nextButton = document.getElementById('nextButton');
+
+            const originalText = "I agree I'm your sweet potato 🥔";
+            const hoverText = "To the lily 🌺";
+
+            // Dancing potato click surprise
+            let potatoClicks = 0;
+            dancingPotato.addEventListener('click', function() {
+                potatoClicks++;
+                if (potatoClicks === 1) {
+                    dancingPotato.textContent = '🥔💃';
+                } else if (potatoClicks === 2) {
+                    dancingPotato.textContent = '🥔🕺💃';
+                } else if (potatoClicks === 3) {
+                    dancingPotato.textContent = '🎉🥔🕺💃🎊';
+                    createConfettiBurst();
+                } else {
+                    dancingPotato.textContent = '🥔';
+                    potatoClicks = 0;
+                }
+            });
+
+            // Hover effect
+            lilyButton.addEventListener('mouseenter', function() {
+                buttonText.textContent = hoverText;
+            });
+
+            lilyButton.addEventListener('mouseleave', function() {
+                buttonText.textContent = originalText;
+            });
+
+            // Click effect
+            lilyButton.addEventListener('click', function() {
+                backgroundMusic.play().catch(e => console.log('Audio:', e));
+                
+                lilyButton.style.opacity = '0';
+                lilyButton.style.pointerEvents = 'none';
+
+                createMixedBurst();
+                createConfettiBurst();
+
+                setTimeout(() => giantLily.classList.add('show'), 1000);
+                setTimeout(() => unlockMessage.classList.add('show'), 1800);
+                setTimeout(() => {
+                    landingPage.style.display = 'none';
+                    giantLily.style.display = 'none';
+                    unlockMessage.style.display = 'none';
+                    poemContainer.classList.add('active');
+                    displayPoemLines();
+                }, 4500);
+            });
+
+            function createMixedBurst() {
+                const numberOfItems = 16;
+                for (let i = 0; i < numberOfItems; i++) {
+                    const item = document.createElement('div');
+                    item.className = 'burst-item';
+                    item.textContent = i % 2 === 0 ? '🥔' : '🌺';
+                    
+                    const angle = (360 / numberOfItems) * i;
+                    const radian = angle * (Math.PI / 180);
+                    const distance = 350;
+                    
+                    const tx = Math.cos(radian) * distance;
+                    const ty = Math.sin(radian) * distance;
+                    
+                    item.style.setProperty('--tx', tx + 'px');
+                    item.style.setProperty('--ty', ty + 'px');
+                    
+                    lilyBurst.appendChild(item);
+                }
+            }
+
+            // Confetti burst
+            function createConfettiBurst() {
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.className = 'confetti';
+                        confetti.style.left = Math.random() * 100 + '%';
+                        confetti.style.background = ['#FFD700', '#DC143C', '#8B0000'][Math.floor(Math.random() * 3)];
+                        confetti.style.animationDelay = Math.random() * 2 + 's';
+                        confettiContainer.appendChild(confetti);
+
+                        setTimeout(() => confetti.remove(), 3000);
+                    }, i * 20);
+                }
+            }
+
+            // Blood drops
+            function createBloodDrop() {
+                const drop = document.createElement('div');
+                drop.className = 'drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                drop.style.animationDelay = Math.random() * 2 + 's';
+                bloodDrops.appendChild(drop);
+
+                setTimeout(() => drop.remove(), 6000);
+            }
+
+            setInterval(createBloodDrop, 300);
+
+            // Floating lilies
+            function createFloatingLily() {
+                const lily = document.createElement('div');
+                lily.className = 'lily';
+                const symbols = ['🌺', '🥔', '❤️', '💕'];
+                lily.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                lily.style.left = Math.random() * 100 + '%';
+                lily.style.animationDelay = Math.random() * 3 + 's';
+                liliesContainer.appendChild(lily);
+
+                setTimeout(() => lily.remove(), 15000);
+            }
+
+            setInterval(createFloatingLily, 2000);
+
+            // YOUR POEM
+            const poemLines = [
+                { text: "My Dear KJ,", class: "title" },
+                { text: "" },
+                { text: "These past four months, I haven't just been talking to you. I've been watching the way your words unfold, the way your moods shift like weather, the way your presence lingers long after the screen goes dark." },
+                { text: "" },
+                { text: "Every poem you send, every photograph, every small window you open into your world I keep them safe." },
+                { text: "" },
+                { text: "You even have your own folder on my phone. I named it Potato. It makes me smile in ways I don't always explain." },
+                { text: "" },
+                { text: "When I read your poems, I slow down. There's fire in them. There's ache. There's a kind of honesty that doesn't ask for permission." },
+                { text: "" },
+                { text: "Not many people can pour themselves onto a page and leave something real behind. You do." },
+                { text: "" },
+                { text: "You often show the bold side of you the hot one, the sharp one, the untouchable one. And I won't lie, I admire that." },
+                { text: "" },
+                { text: "But beneath it, I sense something quieter." },
+                { text: "" },
+                { text: "Something softer. Something deeper." },
+                { text: "" },
+                { text: "In my mind, I see you in a red saree, a small black bindi resting between your brows, with dark eyeliner, mehndi in your hands and feet, anklets whispering softly when you walk, a delicate hip chain resting against silk." },
+                { text: "" },
+                { text: "Not loud. Not performing. Not trying to be seen." },
+                { text: "" },
+                { text: "Just naturally yourself." },
+                { text: "" },
+                { text: "There's something quietly powerful about you feminine without effort, strong without noise, gentle without weakness." },
+                { text: "" },
+                { text: "And it makes me respect you more than you probably realize." },
+                { text: "" },
+                { text: "Sometimes, you grow quiet." },
+                { text: "" },
+                { text: "Not suddenly just enough for the space between words to stretch a little longer." },
+                { text: "" },
+                { text: "I notice it the way one notices evening settling in not with alarm, not with accusation, just awareness." },
+                { text: "" },
+                { text: "I don't try to pull you closer. I don't disturb the silence." },
+                { text: "" },
+                { text: "I let it breathe." },
+                { text: "" },
+                { text: "And when you return with your familiar rhythm, your short replies, your unexpected warmth I'm still here." },
+                { text: "" },
+                { text: "Not waiting. Not wounded. Just steady." },
+                { text: "" },
+                { text: "I'm not trying to rush you. I'm not trying to define us. I simply enjoy knowing you your chaos, your calm, your fire, your softness." },
+                { text: "" },
+                { text: "I'd like, slowly, to know the smaller things too." },
+                { text: "" },
+                { text: "What makes you laugh when no one is watching. What comforts you after a long day. What kind of peace you're searching for in this life." },
+                { text: "" },
+                { text: "I may not be the man in your poems. I may not be \"your person.\"" },
+                { text: "" },
+                { text: "But for now, I am someone who is here. Someone who sees you more clearly than he says out loud." },
+                { text: "" },
+                { text: "And that, for me, is enough." },
+                { text: "" },
+                { text: "Happy Valentine's Day, Potato. ❤️", class: "signature" }
+            ];
+
+            let currentIndex = 0;
+
+            function displayPoemLines() {
+                const existingLines = poemContent.querySelectorAll('.poem-line');
+                existingLines.forEach(line => {
+                    line.style.animation = 'none';
+                    line.style.opacity = '0';
+                });
+                
+                setTimeout(() => {
+                    poemContent.innerHTML = '';
+                    
+                    const linesToShow = 3;
+                    let linesShown = 0;
+                    let startIndex = currentIndex;
+
+                    while (linesShown < linesToShow && currentIndex < poemLines.length) {
+                        const line = poemLines[currentIndex];
+                        const lineDiv = document.createElement('div');
+                        lineDiv.className = 'poem-line';
+                        
+                        if (line.class) {
+                            lineDiv.classList.add(line.class);
+                        }
+                        
+                        if (line.text === "") {
+                            lineDiv.innerHTML = '&nbsp;';
+                        } else {
+                            lineDiv.textContent = line.text;
+                            linesShown++;
+                        }
+                        
+                        lineDiv.style.animationDelay = (currentIndex - startIndex) * 0.2 + 's';
+                        poemContent.appendChild(lineDiv);
+                        currentIndex++;
+                    }
+
+                    poemContainer.scrollTo({ top: 0, behavior: 'smooth' });
+
+                    if (currentIndex >= poemLines.length) {
+                        setTimeout(() => {
+                            nextButton.style.display = 'none';
+                            createConfettiBurst();
+                        }, 1500);
+                    }
+                }, 300);
+            }
+
+            nextButton.addEventListener('click', function() {
+                if (currentIndex >= poemLines.length) {
+                    nextButton.style.display = 'none';
+                } else {
+                    displayPoemLines();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
